@@ -1,0 +1,10 @@
+---
+export const prerender = false;
+Astro.cache.set({ maxAge: 300 });
+const nonce = crypto.randomUUID();
+---
+<html>
+	<body>
+		<p>nonce: {nonce}</p>
+	</body>
+</html>

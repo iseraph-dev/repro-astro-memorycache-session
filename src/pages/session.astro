@@ -1,0 +1,13 @@
+---
+export const prerender = false;
+Astro.cache.set({ maxAge: 300 });
+const count = ((await Astro.session.get<number>('count')) ?? 0) + 1;
+Astro.session.set('count', count);
+const nonce = crypto.randomUUID();
+---
+<html>
+	<body>
+		<p>count: {count}</p>
+		<p>nonce: {nonce}</p>
+	</body>
+</html>
